@@ -1,5 +1,13 @@
 # P.I.G. Roadmap
 
+## Path to 1.0: make the common work obvious
+
+- Default new image graphics to 4:5. Keep 1:1 in a labeled Legacy square family for deliberate exceptions and editable old projects; warn before square download or send. Exclude legacy square from random selection. This is live; verify with one staff-made new graphic and one reopened square project.
+- Inventory the visible Source, Queue view, Family, Variant, and export controls against actual staff tasks. For each choice, record its purpose, owner, and whether staff used it recently. Rename unclear choices, combine true duplicates, and hide low-use legacy choices before deleting any path or data.
+- Start the menu pass with the overlapping excerpt/QI source lanes already identified below. Keep Weaver's actionable queue, Poetry Please repair, and local reference sources distinct until their eligibility and completion behavior is checked.
+- Keep the main path short: load approved text, choose a template, edit, preview, send to Weaver QC, and verify Poetry Please receives the reviewed graphic. Check Studio save/reopen, single-card repair, and multi-card repair as 1.0 release paths.
+- Before calling 1.0 complete, have staff create a fresh 4:5 graphic, reopen an old square project, and run one repair round trip. Record any control they could not find or whose wording misled them; resolve those before expanding the menu again.
+
 ## Active Stability Sprint
 
 - Saff's QI design notes (November 2026): P.I.G. revision `pig-00311-2tf` adds Zilla Slab to QI font selection and a saved poem-text rotation control in P.I.G. and Studio. Staff should check one exported PNG and one editable rework before relying on the controls for a production graphic. Keep background and font unchanged during the rotation test. Still to do: capture the actual rendered font family/weight/size and rotation with each completed graphic, and reconcile Saff's example graphics to their editable project and template versions before interpreting performance.

@@ -10,6 +10,7 @@ if (isTemplateStudioRenderer) {
 const controls = {
   familyPreset: document.getElementById("familyPreset"),
   variantPreset: document.getElementById("variantPreset"),
+  legacySquareNotice: document.getElementById("legacySquareNotice"),
   templatePreset: document.getElementById("templatePreset"),
   applyTemplateButton: document.getElementById("applyTemplateButton"),
   bookSpecificTemplateControls: document.getElementById("bookSpecificTemplateControls"),
@@ -340,6 +341,11 @@ const templateFamilies = {
       left: { label: "Left Block 4:5", template: "short-form-left" },
       center: { label: "Centered 4:5", template: "short-form-center" },
       right: { label: "Right Block 4:5", template: "short-form-right" },
+    },
+  },
+  legacySquare: {
+    label: "Legacy square · 1:1",
+    variants: {
       leftSquare: { label: "Left Square", template: "short-form-left-square" },
       centerSquare: { label: "Centered Square", template: "short-form-center-square" },
       rightSquare: { label: "Right Square", template: "short-form-right-square" },
@@ -4756,6 +4762,7 @@ function syncInactiveControlsVisibility() {
 
 function render() {
   syncCanvasSize();
+  if (controls.legacySquareNotice) controls.legacySquareNotice.hidden = canvas.width !== canvas.height;
   syncEmphasisControlsVisibility();
   syncInactiveControlsVisibility();
   controls.shortFormBadgeControls.hidden = !shortFormContestTemplates.has(controls.templatePreset.value);
@@ -4899,12 +4906,19 @@ function requireGraphicTemplate() {
   return false;
 }
 
+function confirmLegacySquareExport() {
+  syncCanvasSize();
+  if (canvas.width !== canvas.height) return true;
+  return window.confirm("This graphic is 1:1 square, a legacy format for this workflow. Use 4:5 for new Instagram image graphics. Continue with the square export?");
+}
+
 async function downloadImage() {
   if (!requireGraphicTemplate()) return;
   if (state.multiCardDraft) {
     setStatus("Multi-card sets are drafts. Grouped export is not ready; no card has been marked complete.");
     return;
   }
+  if (!confirmLegacySquareExport()) return;
   const exportedAt = new Date().toISOString();
   const link = document.createElement("a");
   link.href = await exportCanvasDataUrl();
@@ -4994,6 +5008,7 @@ function zipCardPngs(files) {
 
 async function downloadMultiCardDraft() {
   if (!requireGraphicTemplate()) return;
+  if (!confirmLegacySquareExport()) return;
   storeActiveDraftCard();
   const draft = state.multiCardDraft;
   if (!draft || draft.cards.length < 2 || draft.cards.some((card) => !card.poemText.trim())) {
@@ -8814,6 +8829,7 @@ function normalizeDriveUploadAsset(upload = {}) {
 
 async function openDriveUploadDialog() {
   if (!requireGraphicTemplate()) return;
+  if (!confirmLegacySquareExport()) return;
   storeActiveDraftCard();
   if (state.multiCardDraft && (state.multiCardDraft.cards.length < 2 || state.multiCardDraft.cards.some((card) => !card.poemText.trim()))) {
     setStatus("Add text to at least two cards before sending a card set.");
@@ -9019,6 +9035,7 @@ async function claimWeaverHandoffRecord(record) {
 
 async function sendToWeaverQc() {
   if (!requireGraphicTemplate()) return;
+  if (!confirmLegacySquareExport()) return;
   try {
     const completedRecord = state.selectedRecord;
     await requireDurableEditableProject();
@@ -9422,7 +9439,7 @@ function getTemplateLabel(templateKey) {
 
 function getRandomizableTemplateKeys() {
   const templateKeys = new Set();
-  Object.entries(templateFamilies).filter(([key]) => key !== "none").forEach(([, family]) => {
+  Object.entries(templateFamilies).filter(([key]) => key !== "none" && key !== "legacySquare").forEach(([, family]) => {
     Object.values(family.variants).forEach((variant) => {
       if (templateDefinitions[variant.template] && isTemplateAvailableForCurrentRecord(variant.template)) {
         templateKeys.add(variant.template);
@@ -9814,7 +9831,7 @@ function populateFamilyOptions() {
   const selectedFamily = controls.familyPreset.value;
   controls.familyPreset.innerHTML = (isTemplateStudioRenderer ? "" : '<option value="">Choose a family</option>') + Object.entries(templateFamilies)
     .filter(([key]) => (key !== "none" || isTemplateStudioRenderer)
-      && (key !== "contest" || isTemplateStudioRenderer || isShortFormGraphicRecord()))
+      && (!["contest", "legacySquare"].includes(key) || isTemplateStudioRenderer || isShortFormGraphicRecord()))
     .map(([key, family]) => `<option value="${key}">${family.label}</option>`)
     .join("");
   controls.familyPreset.value = Array.from(controls.familyPreset.options).some((option) => option.value === selectedFamily)
@@ -9835,8 +9852,8 @@ function syncTemplateAvailabilityForCurrentRecord() {
     populateVariantOptions("bookSpecificQi");
     syncBookSpecificTemplateControls();
   }
-  if (controls.familyPreset.value === "contest") {
-    populateVariantOptions("contest");
+  if (["contest", "legacySquare"].includes(controls.familyPreset.value)) {
+    populateVariantOptions(controls.familyPreset.value);
   }
   if (!isTemplateAvailableForCurrentRecord(selectedTemplate)) {
     applyTemplate("editorial", { saveSnapshot: false, renderNow: false, announce: false });
