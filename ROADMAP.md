@@ -1,12 +1,35 @@
 # P.I.G. Roadmap
 
-## Path to 1.0: make the common work obvious
+## Path to 1.0
 
-- Default new image graphics to 4:5. Keep 1:1 in a labeled Legacy square family for deliberate exceptions and editable old projects; warn before square download or send. Exclude legacy square from random selection. This is live; verify with one staff-made new graphic and one reopened square project.
-- Inventory the visible Source, Queue view, Family, Variant, and export controls against actual staff tasks. For each choice, record its purpose, owner, and whether staff used it recently. Rename unclear choices, combine true duplicates, and hide low-use legacy choices before deleting any path or data.
-- Start the menu pass with the overlapping excerpt/QI source lanes already identified below. Keep Weaver's actionable queue, Poetry Please repair, and local reference sources distinct until their eligibility and completion behavior is checked.
-- Keep the main path short: load approved text, choose a template, edit, preview, send to Weaver QC, and verify Poetry Please receives the reviewed graphic. Check Studio save/reopen, single-card repair, and multi-card repair as 1.0 release paths.
-- Before calling 1.0 complete, have staff create a fresh 4:5 graphic, reopen an old square project, and run one repair round trip. Record any control they could not find or whose wording misled them; resolve those before expanding the menu again.
+**Release goal:** A staff member can find the right approved text, make a legible 4:5 graphic from a known template, save or repair it, and see the reviewed asset arrive in Poetry Please. Studio can create and adjust reusable variants without losing earlier versions. The stages below are the 1.0 plan; the longer backlog remains below for context and later work.
+
+### 1. Make the everyday path clear
+
+- Audit the visible Source, Queue view, Family, Variant, and send/export choices with staff tasks. For each choice, establish what it contains, who owns its status, and whether it is still used. Rename ambiguous labels, merge only proven duplicates, and hide obsolete choices without deleting projects or source data.
+- Resolve the overlapping excerpt lanes first: `All excerpt texts`, `Approved / QI-ready excerpts`, Poetry Please ranked texts, and Weaver graphics requests. Make the distinction between actionable work, reference/search, held work, and repair explicit. Keep `Current titles` and `Coverage needs` distinct if their actual eligibility differs. Remove a lane from the everyday menu only after checking that its useful records remain reachable.
+- Make template selection required for new graphics. Put 4:5 variants first; keep the live `Legacy square · 1:1` choice for deliberate exceptions with its existing warning. Verify a newly made 4:5 graphic and an old square project reopening.
+
+### 2. Trust the queue and the return trip
+
+- Verify that an excerpt with an existing QI is excluded from ordinary “needs graphics” sources. Use current Poetry Please and Weaver identity/status, not a stale bundled snapshot. Preserve a deliberate future path for extra QI, but do not surface repeats as unmet needs.
+- Check the chapbook winner lane against the full winner feed: rated and unrated excerpts, existing QI, winner year, and badge on new work and editable rework. Repair false inclusions or omissions without deleting existing graphics.
+- Confirm the 25-QI Current Titles hold against Poetry Please coverage: held books disappear from ordinary new work, remain searchable in the explicit held view, and rework or claimed items remain available. Show when coverage data is missing.
+- For one single-card and one multi-card item, follow the same record from P.I.G. through Weaver QC, Poetry Please, and a correction back to an editable P.I.G. project. Verify the **actual Poetry Please asset** and text, not only a “handed off” status. Fix any identity or replacement gap found in that path before release.
+
+### 3. Make Studio safe for routine staff edits
+
+- Have staff create, save, reopen, update, and restore an Editorial variant and a book or contest variant. Confirm Family/Variant organization matches P.I.G. and that changes appear in the exported PNG, not just the preview.
+- Verify the controls staff already use: title/author size and anchors, branding position and size, mobile book covers and badges, uploaded backgrounds, and per-card template/typography settings. Fix controls that do not affect the finished graphic; keep uncommon controls out of the first-use path.
+- Use one real multi-page FPI and one QI card set to check card order, text retention on deletion/reset, per-card differences, grouped QC preview, and editable return. A broken core path blocks 1.0; new card effects do not.
+
+### 4. Release candidate and 1.0 gate
+
+- Run a short staff walkthrough without coaching: find work, make and send a 4:5 QI; save and reuse a Studio variant; make and repair a card set; reopen an old square project. Record confusing labels and missing controls, then fix release blockers.
+- Check normal queue and Studio load time with representative data, and confirm the production Drive destination and server upload before release. Use only `./deploy-cloud-run.sh`; do not add scopes or another deployment path.
+- Call 1.0 ready when those scenarios pass, no actionable rework is hidden or lost, no finished graphic is falsely counted as “needs graphics,” and the Poetry Please asset matches the approved Weaver graphic. Keep the release checklist and any known limitations next to the version tag.
+
+**After 1.0:** progressive card backgrounds, audio-backed slides/video, broader generator choices, automatic extra QI for highly ranked excerpts, and further template effects. These stay in the backlog unless a core workflow requires them.
 
 ## Active Stability Sprint
 
