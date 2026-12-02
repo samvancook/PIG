@@ -1284,11 +1284,11 @@ def load_editable_project_from_drive(project_or_file_id: str) -> dict:
 
 def source_label(source_type: str) -> str:
     labels = {
-      "excerpt_library": "All excerpt texts",
-      "approved_excerpt_library": "Approved / QI-ready excerpts",
+      "excerpt_library": "Excerpts with no known QI · local",
+      "approved_excerpt_library": "Existing QI excerpts · reference",
       "poetry_please_ranked_texts": "Poetry Please ranked texts",
       "poetry_please_chapbook_winners": "Chapbook winners needing graphics",
-      "weaver_graphics_requests": "Weaver needs-graphics queue",
+      "weaver_graphics_requests": "Weaver work queue",
       "catalog_short_poems": "Catalog short poems",
       "catalog_full_poems": "FP: All",
       "catalog_ranked_full_poems": "FP: Highly Ranked",

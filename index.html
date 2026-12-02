@@ -53,14 +53,23 @@
               <div class="panel-block">
                 <label class="block-label" for="sourceType">Source</label>
                 <select id="sourceType">
-                  <option value="weaver_graphics_requests">Weaver graphics requests</option>
-                  <option value="tabled_weaver_requests">TABLED</option>
-                  <option value="poetry_please_ranked_texts">Poetry Please ranked texts</option>
-                  <option value="excerpt_library">All excerpt texts</option>
-                  <option value="approved_excerpt_library">Approved / QI-ready excerpts</option>
-                  <option value="catalog_short_poems">Catalog short poems</option>
-                  <option value="catalog_full_poems">Full poems</option>
+                  <optgroup label="Work queue">
+                    <option value="weaver_graphics_requests">Weaver work queue</option>
+                  </optgroup>
+                  <optgroup label="Poetry Please">
+                    <option value="poetry_please_ranked_texts">Poetry Please ranked texts</option>
+                  </optgroup>
+                  <optgroup label="Local text sources">
+                    <option value="excerpt_library">Excerpts with no known QI · local</option>
+                    <option value="catalog_short_poems">Catalog short poems</option>
+                    <option value="catalog_full_poems">FP: All</option>
+                  </optgroup>
+                  <optgroup label="Reference and held">
+                    <option value="approved_excerpt_library">Existing QI excerpts · reference</option>
+                    <option value="tabled_weaver_requests">Tabled in this browser</option>
+                  </optgroup>
                 </select>
+                <p class="supporting-text">Weaver owns the live work queue. Local excerpt lists use saved QI status and may lag recent approvals.</p>
               </div>
 
               <div class="panel-block">
@@ -1288,6 +1297,6 @@ incididunt ut labore.</textarea>
       </form>
     </dialog>
 
-    <script src="./script.js?v=20261130-legacy-square-confirmation"></script>
+    <script src="./script.js?v=20261202-source-menu-labels"></script>
   </body>
 </html>

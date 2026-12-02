@@ -2041,9 +2041,7 @@ function applyAppConfig(config) {
       return;
     }
     option.disabled = sourceInfo.available === false;
-    option.textContent = option.value === "weaver_graphics_requests"
-      ? "Weaver graphics requests"
-      : getSourceOptionLabel(option.value, sourceInfo);
+    option.textContent = getSourceOptionLabel(option.value, sourceInfo);
   });
 
   const availableSources = Object.entries(availability)
