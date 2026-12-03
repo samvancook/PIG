@@ -7,7 +7,8 @@
 ### 1. Make the everyday path clear
 
 - Audit the visible Source, Queue view, Family, Variant, and send/export choices with staff tasks. For each choice, establish what it contains, who owns its status, and whether it is still used. Rename ambiguous labels, merge only proven duplicates, and hide obsolete choices without deleting projects or source data.
-- Resolve the overlapping excerpt lanes first: `All excerpt texts`, `Approved / QI-ready excerpts`, Poetry Please ranked texts, and Weaver graphics requests. Make the distinction between actionable work, reference/search, held work, and repair explicit. Keep `Current titles` and `Coverage needs` distinct if their actual eligibility differs. Remove a lane from the everyday menu only after checking that its useful records remain reachable.
+- Resolve the overlapping excerpt lanes first: excerpts with no known QI, Poetry Please ranked texts, and Weaver work requests. Make the distinction between actionable work, reference/search, held work, and repair explicit. Keep `Current titles` and `Coverage needs` distinct if their actual eligibility differs.
+- The former `Approved / QI-ready excerpts` lane is a local list of excerpts already marked as having a QI; it is hidden from the Source menu as of December 2026. Assess whether staff use it for a real reference or repeat-QI task. If not, remove its UI and API path after confirming that existing projects and legitimate repeat work remain accessible. Do not delete excerpt or QI data.
 - Make template selection required for new graphics. Put 4:5 variants first; keep the live `Legacy square · 1:1` choice for deliberate exceptions with its existing warning. Verify a newly made 4:5 graphic and an old square project reopening.
 
 ### 2. Trust the queue and the return trip
