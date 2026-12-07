@@ -13,6 +13,7 @@
 
 ### 2. Trust the queue and the return trip
 
+- Scoreboard export acceptance (December 7): Poetry Please's signed-in export passed for one hosted single image and one corrected image. Its current Sheet export does not expose an ordered multi-card set; [the Poetry Please handoff](https://docs.google.com/document/d/1iMEUm2HqEnBzWUIGsgWDXZMbnEYtl2NWTAepGLP9fZo/edit) requests that fix. [The Weaver handoff](https://docs.google.com/document/d/1UNK9GuCwFqtSjDByMP9Z8koiaPbPN-FJRuiSd38zTCs/edit) requests one existing approved staff card set and its exact IDs. Verify that set in a fresh Sheet after the PP fix. Keep staff access to the Experimental Quote Images staging folder unchanged until every card has a usable hosted link in the export; then review the folder's inherited and direct permissions before narrowing access.
 - Verify that an excerpt with an existing QI is excluded from ordinary “needs graphics” sources. Use current Poetry Please and Weaver identity/status, not a stale bundled snapshot. Preserve a deliberate future path for extra QI, but do not surface repeats as unmet needs.
 - Check the chapbook winner lane against the full winner feed: rated and unrated excerpts, existing QI, winner year, and badge on new work and editable rework. Repair false inclusions or omissions without deleting existing graphics.
 - Confirm the 25-QI Current Titles hold against Poetry Please coverage: held books disappear from ordinary new work, remain searchable in the explicit held view, and rework or claimed items remain available. Show when coverage data is missing.
@@ -28,6 +29,7 @@
 
 - Run a short staff walkthrough without coaching: find work, make and send a 4:5 QI; save and reuse a Studio variant; make and repair a card set; reopen an old square project. Record confusing labels and missing controls, then fix release blockers.
 - Check normal queue and Studio load time with representative data, and confirm the production Drive destination and server upload before release. Use only `./deploy-cloud-run.sh`; do not add scopes or another deployment path.
+- Audit the three bundled excerpt SQLite snapshots (dated May 13, 2026) against the live Poetry Please and Weaver lanes. Confirm which source choices still depend on snapshot QI status, then refresh or replace only that dependency with a current, observable source. Do not treat a working hosted page as proof that its local status data is fresh.
 - Call 1.0 ready when those scenarios pass, no actionable rework is hidden or lost, no finished graphic is falsely counted as “needs graphics,” and the Poetry Please asset matches the approved Weaver graphic. Keep the release checklist and any known limitations next to the version tag.
 
 **After 1.0:** progressive card backgrounds, audio-backed slides/video, broader generator choices, automatic extra QI for highly ranked excerpts, and further template effects. These stay in the backlog unless a core workflow requires them.
