@@ -296,6 +296,23 @@ const editorialPalettes = [
   { text: "#8a5a00", paperA: "#fbf5ea", paperB: "#efe4cf" },
 ];
 
+// Owned paper pages: straight crops of Button Poetry's own in-house book photography
+// (see assets/backgrounds/owned-paper/PROVENANCE.md). Each is a full printed-book page background.
+const OWNED_PAPER_PAGES = [
+  { id: "0012", label: "Owned Paper · Cream Heavy Tooth" },
+  { id: "0013", label: "Owned Paper · Bright Cream Tooth" },
+  { id: "0014", label: "Owned Paper · Cream Deep Cockle" },
+  { id: "0015", label: "Owned Paper · White Book Stock" },
+  { id: "0020", label: "Owned Paper · Soft White" },
+  { id: "0027", label: "Owned Paper · Blush Cream" },
+  { id: "0021", label: "Owned Paper · Orange Stock" },
+].map((page) => ({
+  ...page,
+  template: `printed-book-owned-paper-${page.id}`,
+  url: `./assets/backgrounds/owned-paper/bp-paper-${page.id}.jpg`,
+}));
+const OWNED_PAPER_TEMPLATES = OWNED_PAPER_PAGES.map((page) => page.template);
+
 const templateFamilies = {
   none: {
     label: "No Template",
@@ -327,6 +344,10 @@ const templateFamilies = {
       leftWood: { label: "Left Page + Wood", template: "printed-book-left-page-wood" },
       leftClose: { label: "Left Close Page", template: "printed-book-left-close-page" },
       leftTransparent: { label: "Left Transparent Page", template: "printed-book-left-transparent-page" },
+      ...Object.fromEntries(OWNED_PAPER_PAGES.map((page) => [
+        `ownedPaper${page.id}`,
+        { label: page.label, template: page.template },
+      ])),
     },
   },
   bookSpecificQi: {
@@ -1276,6 +1297,9 @@ templateDefinitions["printed-book-left-transparent-page"] = {
   mode: "printed-book-left-transparent-page",
   values: { ...printedBookBaseValues },
 };
+OWNED_PAPER_TEMPLATES.forEach((template) => {
+  templateDefinitions[template] = { mode: template, values: { ...printedBookBaseValues } };
+});
 
 function isPrintedBookTemplate(template = controls.templatePreset.value) {
   return [
@@ -1285,6 +1309,7 @@ function isPrintedBookTemplate(template = controls.templatePreset.value) {
     "printed-book-left-page-wood",
     "printed-book-left-close-page",
     "printed-book-left-transparent-page",
+    ...OWNED_PAPER_TEMPLATES,
   ].includes(template);
 }
 
@@ -1343,6 +1368,7 @@ const templateLayerRules = {
   "printed-book-left-page-wood": { logo: "semicolon-black" },
   "printed-book-left-close-page": { logo: "semicolon-black" },
   "printed-book-left-transparent-page": { logo: "semicolon-black" },
+  ...Object.fromEntries(OWNED_PAPER_TEMPLATES.map((template) => [template, { logo: "semicolon-black" }])),
   "crested-underline": { logo: "semicolon-black" },
   simple: { logo: "text-black" },
 };
@@ -1473,6 +1499,7 @@ const MULTI_CARD_PAGE_BACKGROUNDS = new Set([
   "printed-book-full-page-wood", "printed-book-left-page-wood",
   "printed-book-transparent-page", "printed-book-left-transparent-page",
   "printed-book-left-close-page",
+  ...OWNED_PAPER_TEMPLATES,
 ]);
 const MULTI_CARD_SEQUENCES = {
   wood: ["printed-book-left-page-wood", "printed-book-full-page-wood"],
@@ -2103,6 +2130,7 @@ const templateBackgroundAssetUrls = {
   "printed-book-left-page-wood": "./assets/backgrounds/printed-book-left-page-wood.jpg",
   "printed-book-left-close-page": "./assets/backgrounds/printed-book-left-close-page.jpg",
   "printed-book-left-transparent-page": "./assets/backgrounds/printed-book-left-transparent-page.jpg",
+  ...Object.fromEntries(OWNED_PAPER_PAGES.map((page) => [page.template, page.url])),
 };
 
 function clamp(value, min, max) {
@@ -3171,6 +3199,7 @@ function drawTemplateLogo(width, height) {
     "printed-book-left-page-wood": { asset: "semicolon-black", x: 0.878, y: 0.895, w: 0.052, tint: "#625c24" },
     "printed-book-left-close-page": { asset: "semicolon-black", x: 0.878, y: 0.895, w: 0.052, tint: "#625c24" },
     "printed-book-left-transparent-page": { asset: "semicolon-black", x: 0.878, y: 0.895, w: 0.052, tint: "#625c24" },
+    ...Object.fromEntries(OWNED_PAPER_TEMPLATES.map((key) => [key, { asset: "semicolon-black", x: 0.878, y: 0.895, w: 0.052, tint: "#625c24" }])),
     simple: { asset: "text-black", x: 0.40, y: 0.81, w: 0.09 },
   };
 
