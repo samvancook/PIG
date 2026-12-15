@@ -8886,6 +8886,9 @@ function buildWeaverCompletionPayload() {
   const pigProjectId = getCurrentPigProjectId();
   const sourceSheetRow = record.queueSheetRow || record.sourceRowNumber || "";
   const sourceRecordId = record.recordId || record.sourceEntryId || record.id || "";
+  const excerptEntryId = record.excerptEntryId || record.excerpt_entry_id
+    || (record.sourceType === "excerpt_library" ? record.id : "") || "";
+  const poemKey = String(record.poemKey || record.poem_key || "").trim().toUpperCase();
   const requestId = record.graphicsRequestId || (sourceSheetRow ? `weaver:row-${sourceSheetRow}` : `pig:record-${sourceRecordId || "manual"}`);
   const revisionInfo = getWeaverRevisionInfo(record);
   const repairRequestId = String(record.repairRequestId || "").trim();
@@ -8931,6 +8934,8 @@ function buildWeaverCompletionPayload() {
       ? { assetSet: state.lastExportState.assetSet, cardCount: state.lastExportState.assetSet.length }
       : {}),
     sourceRecordId: String(sourceRecordId || ""),
+    excerptEntryId: /^\d+$/.test(String(excerptEntryId).trim()) ? String(excerptEntryId).trim() : "",
+    poemKey: /^BPP-\d{5}$/.test(poemKey) ? poemKey : "",
     sourceSheetRow: sourceSheetRow || "",
     productionNotes: controls.weaverProductionNotes.value.trim(),
     completedAt: new Date().toISOString(),

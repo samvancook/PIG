@@ -1143,16 +1143,36 @@ def save_editable_project_index(file_id: str, index: dict) -> dict:
     }
 
 
-def update_editable_project_index(pig_project_id: str, upload: dict) -> dict:
+def update_editable_project_index(pig_project_id: str, upload: dict, project: dict) -> dict:
     file_id, index = load_editable_project_index()
     projects = index.setdefault("projects", {})
-    projects[pig_project_id] = {
+    previous = projects.get(pig_project_id) if isinstance(projects.get(pig_project_id), dict) else {}
+    selected_record = project.get("selectedRecord") if isinstance(project.get("selectedRecord"), dict) else {}
+    excerpt_entry_id = str(
+        project.get("excerptEntryId") or selected_record.get("excerptEntryId")
+        or selected_record.get("excerpt_entry_id")
+        or (selected_record.get("id") if selected_record.get("sourceType") == "excerpt_library" else "")
+        or previous.get("excerptEntryId")
+        or ""
+    ).strip()
+    poem_key = str(
+        project.get("poemKey") or selected_record.get("poemKey")
+        or selected_record.get("poem_key") or ""
+    ).strip().upper()
+    if not re.fullmatch(r"BPP-\d{5}", poem_key):
+        poem_key = str(previous.get("poemKey") or "").strip()
+    entry = {
         "pigProjectId": pig_project_id,
         "projectFileId": upload["projectFileId"],
         "projectFileName": upload.get("projectFileName") or f"{pig_project_id}.json",
         "projectUrl": upload.get("projectUrl") or "",
         "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
+    if excerpt_entry_id.isdigit():
+        entry["excerptEntryId"] = excerpt_entry_id
+    if re.fullmatch(r"BPP-\d{5}", poem_key):
+        entry["poemKey"] = poem_key
+    projects[pig_project_id] = entry
     return save_editable_project_index(file_id, index)
 
 
@@ -1216,7 +1236,7 @@ def upload_editable_project_to_drive(project: dict, force_create: bool = False) 
             "createdTime": upload.get("createdTime") or "",
             "updatedExisting": False,
         }
-    result.update(update_editable_project_index(pig_project_id, result))
+    result.update(update_editable_project_index(pig_project_id, result, payload))
     return result
 
 
@@ -2554,6 +2574,8 @@ def map_graphics_handoff_ledger_row(row: dict) -> dict:
         "sourceLabel": source_label("weaver_graphics_requests"),
         "graphicsRequestId": graphics_request_id,
         "recordId": row.get("sourceRecordId") or row.get("recordId") or source_payload.get("recordId") or "",
+        "excerptEntryId": row.get("excerptEntryId") or row.get("excerpt_entry_id") or source_payload.get("excerptEntryId") or source_payload.get("excerpt_entry_id") or "",
+        "poemKey": row.get("poemKey") or row.get("poem_key") or source_payload.get("poemKey") or source_payload.get("poem_key") or "",
         "programId": program_id,
         "contestOutcome": contest_outcome,
         "contentType": row.get("contentType") or row.get("imageType") or "",
