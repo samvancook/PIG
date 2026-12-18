@@ -486,6 +486,7 @@ STUDIO_LAYOUT_KEYS = {
     "short-form-right-square", "crested-underline", "simple",
     "printed-book-page", "printed-book-full-page-wood", "printed-book-transparent-page",
     "printed-book-left-page-wood", "printed-book-left-close-page", "printed-book-left-transparent-page",
+    "printed-book-owned-paper-0012", "printed-book-owned-paper-0013", "printed-book-owned-paper-0014", "printed-book-owned-paper-0015", "printed-book-owned-paper-0020", "printed-book-owned-paper-0027", "printed-book-owned-paper-0021",
 }
 STUDIO_VARIANT_STARTERS = {
     "editorial": {
@@ -495,6 +496,7 @@ STUDIO_VARIANT_STARTERS = {
     "printedBook": {
         "printed-book-page", "printed-book-full-page-wood", "printed-book-transparent-page",
         "printed-book-left-page-wood", "printed-book-left-close-page", "printed-book-left-transparent-page",
+        "printed-book-owned-paper-0012", "printed-book-owned-paper-0013", "printed-book-owned-paper-0014", "printed-book-owned-paper-0015", "printed-book-owned-paper-0020", "printed-book-owned-paper-0027", "printed-book-owned-paper-0021",
     },
 }
 STUDIO_VARIANT_CANVAS_PRESETS = {"2160x2700", "1080x1080", "2160x3840"}
